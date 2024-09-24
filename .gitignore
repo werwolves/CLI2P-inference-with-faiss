@@ -8,3 +8,4 @@ test_imgs_old/
 find_imgs_corpus/
 utils/testdatasets_*/
 test_imgs/
+__pycache__/

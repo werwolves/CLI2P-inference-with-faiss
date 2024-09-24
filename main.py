@@ -1,8 +1,10 @@
 
-from utils.img_search import Img_search
+from utils.info_search import CLI2P_search
 from PIL import Image
 import numpy as np
-import os, yaml, json
+import os, yaml, json, sys, pathlib
+__dir__ = pathlib.Path(os.path.abspath(__file__))
+sys.path.append("models")
 
 os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
@@ -16,7 +18,7 @@ if __name__ == "__main__":
     with open('./img_name_list.json', 'r', encoding='utf-8') as f:
         img_db_img_l = json.load(f)
         
-    searcher = Img_search(**config)
+    searcher = CLI2P_search(**config)
     img_path = r'E:\RFID\image-2\1725283432.673936.jpg'
     # img_path = r'D:\projects\RFID\datasets\book_loc\premark_dataset_2024_11_7_all\Images_rgb_2024_8_7_sj_cut\80000600.jpg'
     # img_path = r'./test3/003T190029452.jpg-0enhance-0.jpg'

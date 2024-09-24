@@ -1,4 +1,4 @@
-from utils.img_search import Img_search, Img_search_native
+from utils.info_search import Img_search, Img_search_native
 from PIL import Image
 import numpy as np
 import os, yaml, json
