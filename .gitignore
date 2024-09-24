@@ -1,0 +1,10 @@
+*.pth
+*.pyc
+image_vector.index
+img_name_list.json
+weights/
+model_data_old/
+test_imgs_old/
+find_imgs_corpus/
+utils/testdatasets_*/
+test_imgs/
