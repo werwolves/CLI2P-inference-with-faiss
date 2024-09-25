@@ -68,9 +68,10 @@ class Feature_extractor:
         feature = self.post_processing(out_tensor)
         return feature
 
-    def mostSim(self, pil_img_l, pil_img):
-        pil_img_feat_l = np.array([self.__call__(i) for i in pil_img_l])
-        key_img_feat = self.__call__(pil_img)
+    def mostSim(self, pil_img_l, text_l, pil_img,text):
+        pil_img_feat_l = np.array([self.__call__(im,text) for im,text in zip(pil_img_l,text_l)])
+        
+        key_img_feat = self.__call__(pil_img, text)
         indexes = np.sum((key_img_feat - pil_img_feat_l) ** 2, 1)
         return indexes
 

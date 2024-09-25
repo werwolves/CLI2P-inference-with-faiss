@@ -21,9 +21,9 @@ if __name__ == "__main__":
     searcher = Img_search_native(**config)
 
 
-    index = searcher.feature_extractor.mostSim([Image.open('./test_4/30030025_1.jpg'), 
-                                  Image.open('./test_4/30030127.jpg'),
-                                  ], Image.open('./test_4/30030025.jpg'))
+    index = searcher.feature_extractor.mostSim([Image.open('./test_4/30030025_1.jpg'), Image.open('./test_4/30030127.jpg')], 
+                                               ["./test_4/30030025_1.jpg的ocr结果", "./test_4/30030127.jpg的ocr结果"], 
+                                                Image.open('./test_4/30030025.jpg'))
     print(f'index:{index}')
 
 

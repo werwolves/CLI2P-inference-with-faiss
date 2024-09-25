@@ -91,8 +91,8 @@ class Basic_OP_FAISS(ABC):
                 # label_d[i] = labels[img_no]
                 self.name_l.append(i)
                 feat =  model(pil_img,text)  # 假定 feat为 1024维的numpy数组
-                print("-="*10)
-                print(f"feat.shape:{feat.shape}")
+                # print("-="*10)
+                # print(f"feat.shape:{feat.shape}")
                 feat_l.append(feat)     
         self.vector_db = np.stack(feat_l)     # self.vector_db.shape = (图像个数, 1024)
         
