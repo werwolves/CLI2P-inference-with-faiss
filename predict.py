@@ -2,6 +2,11 @@
 from PIL import Image
 # import torch
 import os, yaml 
+
+import os, yaml, json, sys, pathlib
+# __dir__ = pathlib.Path(os.path.abspath(__file__))
+# sys.path.append("models")
+
 from utils.utils import Feature_extractor
 # ---------------------------
 
@@ -24,4 +29,5 @@ if __name__ == "__main__":
             continue
         out_put = feature_extractor(image_1,text1)
         print(f"out_put:{out_put}")
+        print(f"out_put.shape:{out_put.shape}")
 

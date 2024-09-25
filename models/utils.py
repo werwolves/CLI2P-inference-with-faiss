@@ -11,7 +11,7 @@ from torchvision.transforms import Compose, ToTensor, Normalize, Resize, Interpo
 from tqdm import tqdm
 
 from models import _tokenizer
-from models.model import convert_weights, CLIP, restore_model
+# from models.model import convert_weights, CLIP, restore_model
 
 __all__ = ["load", "tokenize", "available_models", "image_transform", "load_from_name"]
 
