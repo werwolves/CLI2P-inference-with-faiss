@@ -1,14 +1,8 @@
-# import numpy as np
+import numpy as np
 from PIL import Image
-# import torch
 import os, yaml 
-
-import os, yaml, json, sys, pathlib
-# __dir__ = pathlib.Path(os.path.abspath(__file__))
-# sys.path.append("models")
-
+os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 from utils.utils import Feature_extractor
-# ---------------------------
 
 if __name__ == "__main__":
     with open('config/config.yaml', 'r', encoding='utf-8') as file:
