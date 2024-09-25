@@ -1,6 +1,6 @@
 ## 自研的图像相似度模型
-🔥 直接运行predict.py即可 完成 img2vector 的直观体验  
-🚀 使用faiss完成相似图像的快速搜索， ~飞一样的感觉~  运行main.py即可体验!!!
+🔥 直接运行predict.py即可 完成 CLI2P 的直观体验  
+🚀 使用faiss完成相似图文的快速搜索， ~飞一样的感觉~  运行main.py即可体验!!!
 <!-- ⚙️ ❌ -->
 ###  🔥 TODO-LIST  
 - ✅ 将图像数据转换为特征向量数据 ---- 已完成  
@@ -9,4 +9,4 @@
 - ✅ 在测试分支上增加了测试图像搜索准确率的方法
 - - step1：按照一定的个数准备测试数据(参考utils/gen_testdatasets.ipynb注释)
 - - step2：运行 utils/gen_testdatasets.ipynb
-- - step3：python predict_acc.py 查看控制台即可获取， 图像搜索的准确率
+- - step3：python predict_acc.py 查看控制台即可获取， 图文搜索的准确率

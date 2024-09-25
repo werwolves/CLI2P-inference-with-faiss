@@ -20,8 +20,8 @@ if __name__ == "__main__":
             img_db_img_l = json.load(f)
         
     searcher = CLI2P_search(**config)
-    img_path = r'/usr/projects/explore/CLI2P-inference-with-faiss/utils/testdatasets_9_25/test_img/30031336.jpg'
-    text_path = r'/usr/projects/explore/CLI2P-inference-with-faiss/utils/testdatasets_9_25/test_img/30031336.txt'
+    img_path = r'utils/testdatasets_9_25/test_img/30031336.jpg'
+    text_path = r'utils/testdatasets_9_25/test_img/30031336.txt'
     pil_img = Image.open(img_path)
     with open(text_path, 'r', encoding='utf-8') as reader:
         text = reader.readline().strip()

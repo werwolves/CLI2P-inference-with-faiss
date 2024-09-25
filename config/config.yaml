@@ -7,6 +7,6 @@
 "index_type": "Flat"
 "data_dir": "/usr/projects/explore/CLI2P-inference-with-faiss/utils/testdatasets_9_25/test_img_db"
 # "data_dir": "D:/projects/RFID/exploration/other/Siamese-pytorch-inference/test3"
-"rebuild_index_db": False  # 是否重新建立向量数据库，否则将从 "save_index_db_path"加载向量数据库的结果
+"rebuild_index_db": True  # 是否重新建立向量数据库，否则将从 "save_index_db_path"加载向量数据库的结果
 "save_index_db_path": "./image_vector.index"
 "img_name_list_path": "./img_name_list.json"
