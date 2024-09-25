@@ -1,6 +1,6 @@
 ## 自研的图文相似度模型
 🔥 直接运行predict.py即可 完成 CLI2P 的直观体验  
-🚀 使用faiss完成相似图文的快速搜索， 运行main.py即可体验!!!
+🚀 使用faiss完成相似图文的快速搜索， 运行main.py即可体验!!!  
 🔔 权重文件位于：/usr/weights/CLI2P （121服务器）
 <!-- ⚙️ ❌ -->
 ###  🔥 TODO-LIST  
