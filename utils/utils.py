@@ -1,4 +1,4 @@
-import math
+import math,pathlib
 import os
 import random
 from functools import partial
@@ -6,10 +6,28 @@ from random import shuffle
 import torch
 import numpy as np
 from PIL import Image
-
+import sys
+# __dir__ = pathlib.Path(os.path.abspath(__file__))
+# sys.path.append(str(__dir__.parent))
+# sys.path.append(str(__dir__.parent.parent))
+# from port tokenize
+from models.utils import tokenize
 from .utils_aug import center_crop, resize
 
 
+from torchvision.transforms import Compose, ToTensor, Normalize, Resize, InterpolationMode
+def _convert_to_rgb(image):
+    return image.convert('RGB')
+
+
+def image_transform(image_size=224):
+    transform = Compose([
+        Resize((image_size, image_size), interpolation=InterpolationMode.BICUBIC),
+        _convert_to_rgb,
+        ToTensor(),
+        Normalize((0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711)),
+    ])
+    return transform
 
 
 class Feature_extractor:
@@ -20,26 +38,33 @@ class Feature_extractor:
         model_path = kwargs["model_path"]
         assert os.path.exists(model_path), model_path
         self.Feature_extractor_device = torch.device(kwargs["feature_device"])
-        self.model = torch.jit.load(model_path, map_location=self.Feature_extractor_device)    
+        self.model = torch.jit.load(model_path, map_location=self.Feature_extractor_device)   
+        self.im_transform = image_transform()
         
-    def pre_processing(self, pil_img):
+    def pre_processing(self, pil_img, text):
         """
-        对待提取的图像数据做预处理操作!!, 输入: pil格式的图像,  输出： tensor格式的图像
+        对待提取的图像数据 和 文本数据 做预处理操作!!, 输入: pil格式的图像,     txt格式的文本      
+                                                   输出： tensor格式的图像  tensor格式的文本对应的 index
         """
-        image_1 = cvtColor(pil_img)
-        image_1 = letterbox_image(image_1, [self.img_w, self.img_h], False)    # 112, 96   fix bug by 2024-8-30 
-        photo_1  = preprocess_input(np.array(image_1, np.float32))
-        photo_1 = torch.from_numpy(np.expand_dims(np.transpose(photo_1, (2, 0, 1)), 0)).type(torch.FloatTensor)
+        im = self.im_transform(pil_img).unsqueeze(0)
+        text = tokenize(text,context_length=120)
         
-        return photo_1
+        # image_1 = cvtColor(pil_img)
+        # image_1 = letterbox_image(image_1, [self.img_w, self.img_h], False)    # 112, 96   fix bug by 2024-8-30 
+        # photo_1  = preprocess_input(np.array(image_1, np.float32))
+        # photo_1 = torch.from_numpy(np.expand_dims(np.transpose(photo_1, (2, 0, 1)), 0)).type(torch.FloatTensor)
+        
+        return im, text
 
     def post_processing(self, vector_tensor):
         return vector_tensor.detach().cpu().numpy()[0]
 
-    def __call__(self, pil_img):
-        im_tensor = self.pre_processing(pil_img)
+    def __call__(self, pil_img, text):
+        im_tensor, text_index_tensor = self.pre_processing(pil_img, text)
         im_tensor = im_tensor.to(self.Feature_extractor_device)
-        out_tensor = self.model(im_tensor)
+        text_index_tensor = text_index_tensor.to(self.Feature_extractor_device)
+        
+        out_tensor = self.model(im_tensor, text_index_tensor)
         feature = self.post_processing(out_tensor)
         return feature
 

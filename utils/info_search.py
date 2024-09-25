@@ -2,7 +2,7 @@ from .basic_op_faiss import Basic_OP_FAISS
 from .utils import Feature_extractor
 
 
-class Img_search(Basic_OP_FAISS):
+class CLI2P_search(Basic_OP_FAISS):
     def __init__(self, **kwargs):
         # super(my_faiss, self).__init__(**kwargs)
         

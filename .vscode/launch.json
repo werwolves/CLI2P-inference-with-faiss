@@ -8,8 +8,8 @@
             "name": "Debugger",
             "type": "debugpy",
             "request": "launch",
-            "program": "predict_acc.py",
-            "pythonPath": "D:/anaconda/envs/pt/python.exe",
+            "program": "predict.py",
+            "pythonPath": "/home/lenovo/anaconda3/envs/pt/bin/python",
             "console": "integratedTerminal"
         }
     ]

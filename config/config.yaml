@@ -1,11 +1,11 @@
 # "model_path": "weights/best_epoch_weights-small-add-unsimilar-datasets-9-2.pt"
-"model_path": "weights/best_epoch_weights-small-ignore-is-similar-datasets-9-2.pt"
-"img_h": 128 #512 # 112
-"img_w": 384 #1536 #96
+"model_path": "weights/CLI2P.pt"
+"img_h": 224 #512 # 112
+"img_w": 224 #1536 #96
 "feature_device": 'cuda'
 "vector_dim": 1024
 "index_type": "Flat"
-"data_dir": "D:/projects/RFID/exploration/other/Siamese-pytorch-inference/utils/testdatasets_9_2_1/test_img_db"
+"data_dir": "/usr/projects/explore/CLI2P-inference-with-faiss/utils/testdatasets_9_25/test_img_db"
 # "data_dir": "D:/projects/RFID/exploration/other/Siamese-pytorch-inference/test3"
 "rebuild_index_db": True  # 是否重新建立向量数据库，否则将从 "save_index_db_path"加载向量数据库的结果
 "save_index_db_path": "./image_vector.index"

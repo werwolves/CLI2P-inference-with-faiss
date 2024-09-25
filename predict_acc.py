@@ -1,5 +1,5 @@
 
-from utils.img_search import Img_search
+from utils.info_search import Img_search
 from PIL import Image
 import numpy as np
 import os, yaml, json
